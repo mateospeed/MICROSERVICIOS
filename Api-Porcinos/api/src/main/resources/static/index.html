@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Registro de cerdos</title>
+<style>
+  :root {
+    --fondo: #f1f4ef;
+    --papel: #ffffff;
+    --tinta: #1d2a22;
+    --tinta-suave: #5b6b61;
+    --linea: #d6ddd3;
+    --verde: #2c5e3c;
+    --verde-oscuro: #1f4a2d;
+    --rosa: #c9707f;
+    --rosa-fondo: #f8e6e9;
+    --peligro: #a8332f;
+    --radio: 6px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--fondo);
+    color: var(--tinta);
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  .contenedor { max-width: 1080px; margin: 0 auto; padding: 32px 20px 56px; }
+
+  header { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
+  h1 { margin: 0; font-size: 2rem; font-weight: 700; letter-spacing: -0.02em; }
+  .resumen { margin: 4px 0 0; color: var(--tinta-suave); }
+
+  button, select, input {
+    font: inherit; color: inherit;
+  }
+  button:focus-visible, select:focus-visible, input:focus-visible {
+    outline: 3px solid var(--rosa); outline-offset: 2px;
+  }
+  .btn {
+    border: 1px solid var(--verde); background: var(--verde); color: #fff;
+    padding: 9px 18px; border-radius: var(--radio); cursor: pointer; font-weight: 600;
+  }
+  .btn:hover { background: var(--verde-oscuro); }
+  .btn.sec { background: transparent; color: var(--verde); }
+  .btn.sec:hover { background: #e4ebe2; }
+  .btn.peligro { background: var(--peligro); border-color: var(--peligro); }
+  .btn.peligro:hover { background: #8a2926; }
+  .btn:disabled { opacity: .45; cursor: not-allowed; }
+
+  .barra { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+  .barra label { color: var(--tinta-suave); font-size: .95rem; }
+  .barra select { margin-left: 8px; padding: 6px 10px; border: 1px solid var(--linea); border-radius: var(--radio); background: var(--papel); }
+
+  .tabla-caja { background: var(--papel); border: 1px solid var(--linea); border-radius: var(--radio); overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; min-width: 760px; }
+  th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--linea); white-space: nowrap; }
+  th { font-weight: 600; font-size: .9rem; color: var(--tinta-suave); background: #f7f9f6; }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover { background: #f7f9f6; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  td.arete { font-weight: 600; }
+  .acciones { text-align: right; }
+  .acciones button {
+    border: none; background: none; cursor: pointer; padding: 4px 8px; border-radius: 4px;
+    color: var(--verde); font-weight: 600;
+  }
+  .acciones button:hover { background: #e4ebe2; }
+  .acciones button.borrar { color: var(--peligro); }
+  .acciones button.borrar:hover { background: #f6e1e0; }
+
+  .etapa { display: inline-block; padding: 2px 10px; border-radius: 999px; background: var(--rosa-fondo); color: #7d3441; font-size: .88rem; }
+  .estado { display: inline-flex; align-items: center; gap: 8px; }
+  .estado::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--verde); }
+  .estado.inactivo { color: var(--tinta-suave); }
+  .estado.inactivo::before { background: #aab4ad; }
+
+  .vacio { padding: 40px 16px; text-align: center; color: var(--tinta-suave); }
+
+  .paginacion { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 16px; }
+  .paginacion .botones { display: flex; gap: 8px; }
+
+  dialog { border: none; border-radius: 10px; padding: 0; width: min(480px, 92vw); background: var(--papel); color: var(--tinta); box-shadow: 0 10px 40px rgba(0,0,0,.25); }
+  dialog::backdrop { background: rgba(20, 30, 24, .5); }
+  .dlg-cuerpo { padding: 24px; }
+  dialog h2 { margin: 0 0 16px; font-size: 1.3rem; }
+  .campo { margin-bottom: 14px; }
+  .campo label { display: block; margin-bottom: 4px; font-weight: 600; font-size: .95rem; }
+  .campo input, .campo select { width: 100%; padding: 9px 10px; border: 1px solid var(--linea); border-radius: var(--radio); background: #fff; }
+  .fila { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .check { display: flex; align-items: center; gap: 8px; }
+  .check input { width: auto; }
+  .dlg-pie { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; }
+  .error-form { color: var(--peligro); min-height: 1.4em; margin: 0; font-size: .95rem; }
+
+  #aviso {
+    position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%);
+    background: var(--tinta); color: #fff; padding: 10px 18px; border-radius: var(--radio);
+    max-width: 90vw; display: none; z-index: 10;
+  }
+  #aviso.error { background: var(--peligro); }
+  #aviso.visible { display: block; }
+
+  @media (max-width: 520px) { .fila { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="contenedor">
+  <header>
+    <div>
+      <h1>Registro de cerdos</h1>
+      <p class="resumen" id="resumen">Cargando…</p>
+    </div>
+    <button class="btn" id="btnNuevo">Agregar cerdo</button>
+  </header>
+
+  <div class="barra">
+    <label>Cerdos por página
+      <select id="tamano">
+        <option value="5">5</option>
+        <option value="10" selected>10</option>
+        <option value="20">20</option>
+      </select>
+    </label>
+  </div>
+
+  <div class="tabla-caja">
+    <table>
+      <thead>
+        <tr>
+          <th>Arete</th>
+          <th>Raza</th>
+          <th>Sexo</th>
+          <th>Nacimiento</th>
+          <th class="num">Peso</th>
+          <th>Etapa</th>
+          <th>Estado</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="filas"></tbody>
+    </table>
+    <div class="vacio" id="vacio" hidden>No hay cerdos registrados. Pulsa “Agregar cerdo” para crear el primero.</div>
+  </div>
+
+  <div class="paginacion">
+    <span id="infoPagina"></span>
+    <div class="botones">
+      <button class="btn sec" id="btnAnterior">Anterior</button>
+      <button class="btn sec" id="btnSiguiente">Siguiente</button>
+    </div>
+  </div>
+</div>
+
+<dialog id="dlgForm">
+  <form method="dialog" class="dlg-cuerpo" id="form" novalidate>
+    <h2 id="formTitulo">Agregar cerdo</h2>
+    <div class="campo">
+      <label for="arete">Arete (código de identificación)</label>
+      <input id="arete" maxlength="30" required>
+    </div>
+    <div class="fila">
+      <div class="campo">
+        <label for="raza">Raza</label>
+        <input id="raza" maxlength="80" required>
+      </div>
+      <div class="campo">
+        <label for="sexo">Sexo</label>
+        <select id="sexo">
+          <option>Hembra</option>
+          <option>Macho</option>
+        </select>
+      </div>
+    </div>
+    <div class="fila">
+      <div class="campo">
+        <label for="fecha">Fecha de nacimiento</label>
+        <input id="fecha" type="date">
+      </div>
+      <div class="campo">
+        <label for="peso">Peso (kg)</label>
+        <input id="peso" type="number" step="0.01" min="0.01" required>
+      </div>
+    </div>
+    <div class="campo">
+      <label for="etapa">Etapa</label>
+      <select id="etapa">
+        <option>Lechón</option>
+        <option>Levante</option>
+        <option>Ceba</option>
+        <option>Reproductor</option>
+      </select>
+    </div>
+    <div class="campo check">
+      <input id="estado" type="checkbox" checked>
+      <label for="estado" style="margin:0">Activo en la granja</label>
+    </div>
+    <p class="error-form" id="errorForm" role="alert"></p>
+    <div class="dlg-pie">
+      <button type="button" class="btn sec" id="btnCancelar">Cancelar</button>
+      <button type="submit" class="btn" id="btnGuardar">Guardar cerdo</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="dlgBorrar">
+  <div class="dlg-cuerpo">
+    <h2>Eliminar cerdo</h2>
+    <p id="textoBorrar"></p>
+    <div class="dlg-pie">
+      <button type="button" class="btn sec" id="btnNoBorrar">Cancelar</button>
+      <button type="button" class="btn peligro" id="btnSiBorrar">Eliminar cerdo</button>
+    </div>
+  </div>
+</dialog>
+
+<div id="aviso" role="status"></div>
+
+<script>
+  // Si abres el archivo directamente (sin pasar por Spring) apunta a localhost:8080
+  const API = location.protocol === 'file:' ? 'http://localhost:8080/api/cerdos' : '/api/cerdos';
+
+  let pagina = 0;
+  let tamano = 10;
+  let ultimaPagina = true;
+  let editandoId = null;
+  let borrandoId = null;
+  let cerdosActuales = [];
+
+  const $ = id => document.getElementById(id);
+
+  function escapar(t) {
+    return String(t ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+
+  function aviso(texto, esError) {
+    const a = $('aviso');
+    a.textContent = texto;
+    a.className = 'visible' + (esError ? ' error' : '');
+    clearTimeout(aviso.t);
+    aviso.t = setTimeout(() => a.className = '', 3500);
+  }
+
+  function formatearFecha(f) {
+    if (!f) return '—';
+    const [y, m, d] = f.split('-');
+    return `${d}/${m}/${y}`;
+  }
+
+  async function pedir(url, opciones) {
+    let respuesta;
+    try {
+      respuesta = await fetch(url, opciones);
+    } catch (e) {
+      throw new Error('No hay conexión con la API. Revisa que esté corriendo en el puerto 8080.');
+    }
+    let cuerpo = null;
+    try { cuerpo = await respuesta.json(); } catch (e) { /* sin cuerpo */ }
+    if (!respuesta.ok) {
+      throw new Error(cuerpo && cuerpo.message ? cuerpo.message : 'Error ' + respuesta.status);
+    }
+    return cuerpo;
+  }
+
+  async function cargar() {
+    try {
+      const r = await pedir(`${API}?page=${pagina}&size=${tamano}`);
+      const p = r.data;
+      cerdosActuales = p.content;
+      ultimaPagina = p.last;
+
+      // Si borraste el último de una página, retrocede
+      if (p.content.length === 0 && pagina > 0) { pagina--; return cargar(); }
+
+      pintar(p);
+    } catch (e) {
+      $('resumen').textContent = 'No se pudo cargar la lista.';
+      aviso(e.message, true);
+    }
+  }
+
+  function pintar(p) {
+    const filas = $('filas');
+    filas.innerHTML = p.content.map(c => `
+      <tr>
+        <td class="arete">${escapar(c.arete)}</td>
+        <td>${escapar(c.raza)}</td>
+        <td>${escapar(c.sexo)}</td>
+        <td>${formatearFecha(c.fechaNacimiento)}</td>
+        <td class="num">${Number(c.peso).toFixed(1)} kg</td>
+        <td>${c.etapa ? `<span class="etapa">${escapar(c.etapa)}</span>` : '—'}</td>
+        <td><span class="estado ${c.estado ? '' : 'inactivo'}">${c.estado ? 'Activo' : 'Inactivo'}</span></td>
+        <td class="acciones">
+          <button data-editar="${c.id}">Editar</button>
+          <button class="borrar" data-borrar="${c.id}">Eliminar</button>
+        </td>
+      </tr>`).join('');
+
+    $('vacio').hidden = p.content.length > 0;
+    $('resumen').textContent = p.totalElements === 1 ? '1 cerdo registrado' : `${p.totalElements} cerdos registrados`;
+    const totalPaginas = Math.max(p.totalPages, 1);
+    $('infoPagina').textContent = `Página ${p.page + 1} de ${totalPaginas}`;
+    $('btnAnterior').disabled = p.first;
+    $('btnSiguiente').disabled = p.last;
+  }
+
+  // ---------- Crear / editar ----------
+  function abrirForm(cerdo) {
+    editandoId = cerdo ? cerdo.id : null;
+    $('formTitulo').textContent = cerdo ? 'Editar cerdo' : 'Agregar cerdo';
+    $('arete').value = cerdo ? cerdo.arete : '';
+    $('raza').value = cerdo ? cerdo.raza : '';
+    $('sexo').value = cerdo ? cerdo.sexo : 'Hembra';
+    $('fecha').value = cerdo && cerdo.fechaNacimiento ? cerdo.fechaNacimiento : '';
+    $('peso').value = cerdo ? cerdo.peso : '';
+    $('etapa').value = cerdo && cerdo.etapa ? cerdo.etapa : 'Lechón';
+    $('estado').checked = cerdo ? cerdo.estado : true;
+    $('errorForm').textContent = '';
+    $('dlgForm').showModal();
+    $('arete').focus();
+  }
+
+  $('form').addEventListener('submit', async ev => {
+    ev.preventDefault();
+    const datos = {
+      arete: $('arete').value.trim(),
+      raza: $('raza').value.trim(),
+      sexo: $('sexo').value,
+      fechaNacimiento: $('fecha').value || null,
+      peso: parseFloat($('peso').value),
+      etapa: $('etapa').value,
+      estado: $('estado').checked
+    };
+    if (!datos.arete) return $('errorForm').textContent = 'Escribe el arete del cerdo.';
+    if (!datos.raza) return $('errorForm').textContent = 'Escribe la raza del cerdo.';
+    if (!(datos.peso > 0)) return $('errorForm').textContent = 'El peso debe ser mayor a 0 kg.';
+
+    $('btnGuardar').disabled = true;
+    try {
+      const url = editandoId ? `${API}/${editandoId}` : API;
+      await pedir(url, {
+        method: editandoId ? 'PUT' : 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(datos)
+      });
+      $('dlgForm').close();
+      aviso(editandoId ? 'Cerdo actualizado.' : 'Cerdo agregado.');
+      await cargar();
+    } catch (e) {
+      $('errorForm').textContent = e.message;
+    } finally {
+      $('btnGuardar').disabled = false;
+    }
+  });
+
+  // ---------- Eliminar ----------
+  function pedirBorrar(cerdo) {
+    borrandoId = cerdo.id;
+    $('textoBorrar').textContent = `Se eliminará el cerdo ${cerdo.arete} (${cerdo.raza}). Esta acción no se puede deshacer.`;
+    $('dlgBorrar').showModal();
+  }
+
+  $('btnSiBorrar').addEventListener('click', async () => {
+    try {
+      await pedir(`${API}/${borrandoId}`, { method: 'DELETE' });
+      $('dlgBorrar').close();
+      aviso('Cerdo eliminado.');
+      await cargar();
+    } catch (e) {
+      $('dlgBorrar').close();
+      aviso(e.message, true);
+    }
+  });
+
+  // ---------- Eventos ----------
+  $('filas').addEventListener('click', ev => {
+    const b = ev.target.closest('button');
+    if (!b) return;
+    if (b.dataset.editar) abrirForm(cerdosActuales.find(c => c.id == b.dataset.editar));
+    if (b.dataset.borrar) pedirBorrar(cerdosActuales.find(c => c.id == b.dataset.borrar));
+  });
+  $('btnNuevo').addEventListener('click', () => abrirForm(null));
+  $('btnCancelar').addEventListener('click', () => $('dlgForm').close());
+  $('btnNoBorrar').addEventListener('click', () => $('dlgBorrar').close());
+  $('btnAnterior').addEventListener('click', () => { if (pagina > 0) { pagina--; cargar(); } });
+  $('btnSiguiente').addEventListener('click', () => { if (!ultimaPagina) { pagina++; cargar(); } });
+  $('tamano').addEventListener('change', e => { tamano = parseInt(e.target.value, 10); pagina = 0; cargar(); });
+
+  cargar();
+</script>
+</body>
+</html>

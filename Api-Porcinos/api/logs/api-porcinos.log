@@ -1,0 +1,43 @@
+2026-12-08 18:34:45.918 [main] INFO  c.m.api.ApiApplicationTests - Starting ApiApplicationTests using Java 27.0.1.1 with PID 9576 (started by USER in C:\Users\USER\Downloads\Api-Porcinos\api)
+2026-12-08 18:34:45.919 [main] DEBUG c.m.api.ApiApplicationTests - Running with Spring Boot v4.2.0, Spring v7.1.0
+2026-12-08 18:34:45.920 [main] INFO  c.m.api.ApiApplicationTests - No active profile set, falling back to 1 default profile: "default"
+2026-12-08 18:34:46.900 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-12-08 18:34:47.197 [main] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@65cc5252
+2026-12-08 18:34:47.201 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-12-08 18:34:47.397 [main] INFO  c.m.api.config.CorsConfig - Configurando políticas CORS para permitir peticiones externas
+2026-12-08 18:34:47.921 [main] INFO  c.m.api.ApiApplicationTests - Started ApiApplicationTests in 2.393 seconds (process running for 4.163)
+2026-12-08 18:34:48.769 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-12-08 18:34:48.778 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-12-08 18:39:51.814 [main] INFO  c.m.api.ApiApplicationTests - Starting ApiApplicationTests using Java 27.0.1.1 with PID 6460 (started by USER in C:\Users\USER\Downloads\Api-Porcinos\api)
+2026-12-08 18:39:51.815 [main] DEBUG c.m.api.ApiApplicationTests - Running with Spring Boot v4.2.0, Spring v7.1.0
+2026-12-08 18:39:51.816 [main] INFO  c.m.api.ApiApplicationTests - No active profile set, falling back to 1 default profile: "default"
+2026-12-08 18:39:52.899 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-12-08 18:39:53.212 [main] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@46f73ffa
+2026-12-08 18:39:53.215 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-12-08 18:39:53.391 [main] INFO  o.s.b.w.a.WelcomePageHandlerMapping - Adding welcome page: class path resource [static/index.html]
+2026-12-08 18:39:53.397 [main] INFO  c.m.api.config.CorsConfig - Configurando políticas CORS para permitir peticiones externas
+2026-12-08 18:39:53.903 [main] INFO  c.m.api.ApiApplicationTests - Started ApiApplicationTests in 2.601 seconds (process running for 4.529)
+2026-12-08 18:39:54.781 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-12-08 18:39:54.791 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-12-08 18:44:47.837 [main] INFO  c.m.api.ApiApplicationTests - Starting ApiApplicationTests using Java 27.0.1.1 with PID 7092 (started by USER in C:\Users\USER\Downloads\Api-Porcinos\api)
+2026-12-08 18:44:47.838 [main] DEBUG c.m.api.ApiApplicationTests - Running with Spring Boot v4.2.0, Spring v7.1.0
+2026-12-08 18:44:47.841 [main] INFO  c.m.api.ApiApplicationTests - No active profile set, falling back to 1 default profile: "default"
+2026-12-08 18:44:48.795 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-12-08 18:44:49.088 [main] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@5a592c70
+2026-12-08 18:44:49.091 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-12-08 18:44:49.246 [main] INFO  o.s.b.w.a.WelcomePageHandlerMapping - Adding welcome page: class path resource [static/index.html]
+2026-12-08 18:44:49.253 [main] INFO  c.m.api.config.CorsConfig - Configurando políticas CORS para permitir peticiones externas
+2026-12-08 18:44:49.709 [main] INFO  c.m.api.ApiApplicationTests - Started ApiApplicationTests in 2.247 seconds (process running for 4.046)
+2026-12-08 18:44:50.584 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-12-08 18:44:50.594 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-12-08 18:45:00.199 [main] INFO  c.m.api.ApiApplicationTests - Starting ApiApplicationTests using Java 27.0.1.1 with PID 24372 (started by USER in C:\Users\USER\Downloads\Api-Porcinos\api)
+2026-12-08 18:45:00.200 [main] DEBUG c.m.api.ApiApplicationTests - Running with Spring Boot v4.2.0, Spring v7.1.0
+2026-12-08 18:45:00.201 [main] INFO  c.m.api.ApiApplicationTests - No active profile set, falling back to 1 default profile: "default"
+2026-12-08 18:45:01.120 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-12-08 18:45:01.338 [main] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@46f73ffa
+2026-12-08 18:45:01.340 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-12-08 18:45:01.487 [main] INFO  o.s.b.w.a.WelcomePageHandlerMapping - Adding welcome page: class path resource [static/index.html]
+2026-12-08 18:45:01.494 [main] INFO  c.m.api.config.CorsConfig - Configurando políticas CORS para permitir peticiones externas
+2026-12-08 18:45:01.988 [main] INFO  c.m.api.ApiApplicationTests - Started ApiApplicationTests in 2.11 seconds (process running for 3.489)
+2026-12-08 18:45:02.794 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-12-08 18:45:02.804 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
